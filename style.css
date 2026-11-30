@@ -1,0 +1,186 @@
+/* Fizika I – izpit · skupni slog (poenoten s FIZ-1-1.kolokvij) */
+:root{
+  --bg:#f6f7f9; --card:#ffffff; --panel2:#eef1f5; --fg:#1b2430; --muted:#5b6675; --border:#d5dbe3;
+  --accent:#2457c5; --accent-ink:#ffffff; --accent-soft:#e3ebfb;
+  --ok:#1b7f3b; --ok-bg:#e4f4e9; --bad:#c62828; --bad-bg:#fbe7e7;
+  --warn-bg:#fff5cc; --warn-fg:#5b4500; --warn-line:#e0b400;
+  --orange:#c25e00; --orange-bg:#fdebd9; --green:#2e8b3e; --green-bg:#d9f0de;
+  --force:#c62828; --velocity:#1f5fd1; --accel:#2e7d32; --axis:#7a8696; --grid:#e3e7ec;
+  --c1:#1f5fd1; --c2:#c25e00; --c3:#2e7d32; --c4:#8e44ad;
+  --shadow:0 1px 3px rgba(0,0,0,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#11151b; --card:#1a2029; --panel2:#232b36; --fg:#e6eaf0; --muted:#9aa5b4; --border:#323c4a;
+    --accent:#6f9cff; --accent-ink:#0d1420; --accent-soft:#1f2c47;
+    --ok:#6fd38f; --ok-bg:#17301f; --bad:#ff7a72; --bad-bg:#3a1c1c;
+    --warn-bg:#3a3110; --warn-fg:#f5e3a1; --warn-line:#c9a227;
+    --orange:#ffab5e; --orange-bg:#3b2612; --green:#6fd38f; --green-bg:#17301f;
+    --force:#ff7a72; --velocity:#7fb0ff; --accel:#7ccf83; --axis:#8994a3; --grid:#28303b;
+    --c1:#7fb0ff; --c2:#ffab5e; --c3:#7ccf83; --c4:#c08be0;
+    --shadow:0 1px 3px rgba(0,0,0,.4);
+  }
+}
+:root[data-theme="dark"]{
+    --bg:#11151b; --card:#1a2029; --panel2:#232b36; --fg:#e6eaf0; --muted:#9aa5b4; --border:#323c4a;
+    --accent:#6f9cff; --accent-ink:#0d1420; --accent-soft:#1f2c47;
+    --ok:#6fd38f; --ok-bg:#17301f; --bad:#ff7a72; --bad-bg:#3a1c1c;
+    --warn-bg:#3a3110; --warn-fg:#f5e3a1; --warn-line:#c9a227;
+    --orange:#ffab5e; --orange-bg:#3b2612; --green:#6fd38f; --green-bg:#17301f;
+    --force:#ff7a72; --velocity:#7fb0ff; --accel:#7ccf83; --axis:#8994a3; --grid:#28303b;
+    --c1:#7fb0ff; --c2:#ffab5e; --c3:#7ccf83; --c4:#c08be0;
+    --shadow:0 1px 3px rgba(0,0,0,.4);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+a{color:var(--accent)}
+button,input,select{font:inherit;color:inherit}
+button{min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--border);background:var(--card);cursor:pointer;touch-action:manipulation}
+button:hover{border-color:var(--accent)}
+button.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+input[type=checkbox]{width:24px;height:24px;accent-color:var(--accent);margin:0;flex:0 0 auto}
+label.chk{display:inline-flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+
+/* zgornja vrstica */
+.top{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:8px;padding:8px 12px;padding-top:max(8px,env(safe-area-inset-top));background:var(--card);border-bottom:1px solid var(--border);min-height:61px}
+.top .ttl{flex:1;min-width:0;line-height:1.2}
+.top .ttl b{font-size:18px}
+.top .ttl .sub{display:block;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top .cnt{font-size:14px;color:var(--muted);white-space:nowrap}
+.top .cnt b{color:var(--fg)}
+#menuBtn,#themeBtn{white-space:nowrap;padding:8px 12px}
+#menuBtn{display:none}
+.wrap{display:flex;max-width:1400px;margin:0 auto}
+nav#side{width:280px;flex:0 0 auto;position:sticky;top:61px;height:calc(100vh - 61px);overflow:auto;padding:12px 10px 40px;border-right:1px solid var(--border)}
+nav#side a{display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 10px;border-radius:10px;text-decoration:none;color:var(--fg)}
+nav#side a:hover{background:var(--panel2)}
+nav#side a.active{background:var(--accent-soft);color:var(--accent);font-weight:600}
+nav#side a.soon{color:var(--muted)}
+nav#side .sec{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin:14px 10px 4px}
+nav#side .tick{margin-left:auto;color:var(--ok);font-weight:700}
+nav#side .tn{display:inline-block;min-width:22px;text-align:center;font-weight:700;color:var(--muted)}
+#backdrop{display:none}
+main{flex:1;min-width:0;padding:20px 24px 80px}
+.page{max-width:900px}
+@media (max-width:1023.98px){
+  #menuBtn{display:inline-flex;align-items:center}
+  nav#side{position:fixed;left:0;top:61px;z-index:35;background:var(--card);height:calc(100vh - 61px);transform:translateX(-105%);transition:transform .2s;box-shadow:var(--shadow);width:290px;max-width:85vw}
+  nav#side.open{transform:none}
+  #backdrop.show{display:block;position:fixed;inset:61px 0 0 0;background:rgba(0,0,0,.4);z-index:30}
+  main{padding:14px 12px 80px}
+}
+@media (max-width:560px){
+  .top .ttl .sub{display:none}
+  .top .cnt .lbl{display:none}
+  body{font-size:16px}
+}
+
+h1{font-size:26px;line-height:1.25;margin:6px 0 6px}
+h2{font-size:20px;margin:32px 0 10px;padding-bottom:4px;border-bottom:2px solid var(--border)}
+h2 .num{color:var(--muted);font-weight:600;margin-right:6px}
+h3{font-size:17px;margin:16px 0 8px}
+.meta{color:var(--muted);margin:0 0 10px}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px 16px;margin:12px 0;box-shadow:var(--shadow)}
+.tscroll{overflow-x:auto;border:1px solid var(--border);border-radius:12px;margin:10px 0}
+table{border-collapse:collapse;width:100%;background:var(--card)}
+th,td{padding:9px 10px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+th{background:var(--panel2);font-size:14px}
+td{font-size:15px}
+.intuicija{font-size:17px}
+.intuicija p{margin:8px 0}
+
+/* formule */
+.fbox{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:4px 14px 10px;margin:10px 0}
+.fbox .katex-display{margin:.5em 0}
+.fbox .txt{font-size:15px;color:var(--muted)}
+
+/* vizualizacije */
+.viz{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:12px;margin:14px 0;box-shadow:var(--shadow)}
+.viz h3{margin-top:2px}
+.viz canvas{display:block;width:100%;border-radius:10px;background:var(--bg);touch-action:pan-y}
+.viz .ctrl{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}
+.viz .ctrl button{min-width:56px;font-size:18px}
+.readout{font-size:15px;margin-top:6px;font-variant-numeric:tabular-nums;line-height:1.5}
+.readout .k{display:inline-block;margin-right:14px;white-space:nowrap}
+.sliders{display:grid;grid-template-columns:1fr;gap:2px 18px;margin-top:6px}
+@media (min-width:640px){ .sliders{grid-template-columns:1fr 1fr} }
+.sl{display:block}
+.sl .lab{display:flex;justify-content:space-between;font-size:15px}
+.sl .val{font-variant-numeric:tabular-nums;font-weight:600}
+input[type=range]{width:100%;height:44px;margin:0;background:transparent;-webkit-appearance:none;appearance:none;touch-action:pan-y}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:var(--border)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:var(--accent);margin-top:-11px;border:3px solid var(--card);box-shadow:0 0 0 1px var(--accent)}
+input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:var(--border)}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--accent);border:3px solid var(--card)}
+.poskusi{background:var(--accent-soft);border-radius:10px;padding:8px 12px;margin-top:10px;font-size:15px}
+.poskusi b{color:var(--accent)}
+.poskusi ul{margin:4px 0 0;padding-left:20px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;margin-top:6px}
+.legend span::before{content:"";display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:6px;background:var(--lc);vertical-align:middle}
+
+/* izpeljave */
+.deriv{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:12px 14px;margin:14px 0;box-shadow:var(--shadow)}
+.deriv h3{margin-top:2px}
+.dstep{border-left:3px solid var(--accent);padding:4px 12px;margin:10px 0;background:var(--panel2);border-radius:0 10px 10px 0;animation:fadein .25s}
+.dstep .n{font-weight:700;color:var(--accent);font-size:14px}
+.dstep .why{color:var(--muted);font-size:15px;margin:2px 0 4px}
+.dstep .why b{color:var(--fg)}
+.dstep .katex-display{margin:.4em 0;overflow-x:auto;overflow-y:hidden}
+.deriv .full{margin-top:10px}
+.deriv .full .katex-display{margin:.35em 0}
+@keyframes fadein{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+details{margin:8px 0}
+details>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;list-style:none;gap:8px}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"▸";display:inline-block;transition:transform .15s}
+details[open]>summary::before{transform:rotate(90deg)}
+
+/* napake, formular, izpit */
+.napake li{margin:6px 0}
+.zaform{border:2px dashed var(--accent);border-radius:12px;padding:8px 14px;margin:12px 0;background:var(--card)}
+.zaform .hd{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--accent)}
+.zaform .katex{font-size:1em}
+.izpit li{margin:6px 0}
+.badge{display:inline-block;font-size:13px;padding:2px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-weight:600}
+.badge.soon{background:var(--panel2);color:var(--muted)}
+.done-box{display:flex;justify-content:center;margin:30px 0 10px}
+.done-box label{font-size:18px;font-weight:600;padding:8px 18px;border:2px solid var(--ok);border-radius:12px;background:var(--ok-bg);color:var(--ok)}
+.navbtns{display:flex;justify-content:space-between;gap:10px;margin-top:20px;flex-wrap:wrap}
+
+/* začetna stran */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.chcard{display:block;text-decoration:none;color:var(--fg);background:var(--card);border:1px solid var(--border);border-radius:14px;padding:12px 14px;box-shadow:var(--shadow);min-height:44px}
+.chcard:hover{border-color:var(--accent)}
+.chcard .t{font-weight:700}
+.chcard .n{color:var(--muted);font-weight:700;margin-right:6px}
+.chcard .d{font-size:14px;color:var(--muted);margin-top:4px}
+.chcard.done{border-color:var(--ok)}
+.chcard.soon{opacity:.6}
+.izplist li{margin:4px 0}
+.katex{font-size:1.05em}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0}
+#storeWarn{display:none;position:fixed;bottom:8px;right:8px;z-index:50;font-size:13px;background:var(--warn-bg);color:var(--warn-fg);border:1px solid var(--warn-line);padding:6px 10px;border-radius:8px}
+
+/* tisk: Moj formular na A4 */
+@page{size:A4;margin:10mm}
+@media print{
+  .top,nav#side,#backdrop,.noprint{display:none!important}
+  body{background:#fff;color:#000;font-size:10pt}
+  main{padding:0}
+  .page{max-width:none}
+  .print-cols{column-count:2;column-gap:8mm}
+  .zaform{break-inside:avoid;border:1px solid #000;margin:0 0 3mm;padding:2mm 3mm;background:#fff}
+  .zaform .hd{color:#000}
+  h1{font-size:14pt;margin:0 0 3mm}
+  .printonly{display:block!important}
+}
+
+/* sidra ne pod lepljivo glavo */
+.deriv,.viz,h2{scroll-margin-top:72px}

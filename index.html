@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="FIZ I – izpit">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#2457c5">
+<title>Fizika I – izpit</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <button id="menuBtn" aria-label="Meni" aria-controls="side" aria-expanded="false">☰ Meni</button>
+  <div class="ttl"><b>Fizika I</b><span class="sub">Mehanika in toplota · izpit · razlaga snovi</span></div>
+  <div class="cnt"><span class="lbl">Predelano: </span><b id="cntDone">0/12</b></div>
+  <button id="themeBtn" aria-label="Tema">🌓 Sistem</button>
+</header>
+<div id="backdrop"></div>
+<div class="wrap">
+  <nav id="side" aria-label="Poglavja"></nav>
+  <main id="main"><div class="page"><p class="muted">Nalagam …</p></div></main>
+</div>
+<div id="storeWarn">Napredek se ne shranjuje</div>
+<!-- skupna logika, nato poglavja (vsako se prijavi z registerChapter) -->
+<script defer src="app.js"></script>
+<script defer src="chapters/01-kinematika.js"></script>
+</body>
+</html>

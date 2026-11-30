@@ -1,0 +1,7 @@
+*.md
+!README.md
+*.pdf
+.DS_Store
+.claude/
+old_v1/
+tests/
