@@ -214,7 +214,7 @@ registerChapter({
         [R`2as=2v_0(v-v_0)+(v-v_0)^2`, 'Pomnožimo z \\(2a\\), da se znebimo ulomkov.'],
         [R`\begin{aligned}2as&=2v_0v-2v_0^2+v^2-2v_0v+v_0^2\\&=v^2-v_0^2\end{aligned}`, 'Razvijemo kvadrat; člena \\(\\pm2v_0v\\) se odštejeta.'],
         [R`v^2=v_0^2+2as`, 'Prenesemo \\(v_0^2\\) na drugo stran.']
-      ], sklep: 'Pri zaviranju do ustavitve (\\(v=0\\), \\(a<0\\)) iz tega dobiš zavorno pot \\(s=\\dfrac{v_0^2}{2|a|}\\).' },
+      ], sklep: 'Pri zaviranju do ustavitve (\\(v=0\\), \\(a\\lt 0\\)) iz tega dobiš zavorno pot \\(s=\\dfrac{v_0^2}{2|a|}\\).' },
     { id: 'navpicni', title: 'Met navpično navzgor: najvišja točka in čas leta',
       uvod: 'Os \\(y\\) usmerimo navzgor, izhodišče je v točki meta. Teža kaže navzdol, zato je \\(a=-g\\).',
       steps: [

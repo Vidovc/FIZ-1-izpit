@@ -140,7 +140,7 @@ function makeViz(host, opts) {
   const frame = (ts) => {
     viz.raf = 0;
     if (!viz.playing || !c.cv.isConnected) return;
-    const dt = Math.min(0.05, (ts - (viz.last || ts)) / 1000) * (opts.speed || 1);
+    const dt = Math.min(0.1, (ts - (viz.last || ts)) / 1000) * (opts.speed || 1);
     viz.last = ts;
     if (viz.visible) {
       viz.t += dt;
@@ -239,11 +239,14 @@ function clear(c) { const C = colors(); c.ctx.fillStyle = C.bg; c.ctx.fillRect(0
 // d = {id, title, uvod, steps:[[tex, zakaj]], sklep}
 // na ozkem zaslonu dolgo vrstico »A ⇒ B« prelomi v dve vrstici
 function wrapTex(tex) {
+  tex = tex.replace(/</g, '\\lt ');                       // »<« v HTML bi odprl oznako
   if (window.innerWidth >= 640 || tex.includes('\\begin')) return tex;
-  const sep = ['\\quad\\Rightarrow\\quad', '\\quad\\Leftrightarrow\\quad'].find(x => tex.includes(x));
-  if (!sep) return tex;
-  const i = tex.indexOf(sep);
-  return '\\begin{gathered}' + tex.slice(0, i) + '\\\\ ' + (sep.includes('Left') ? '\\Leftrightarrow' : '\\Rightarrow') + '\\ ' + tex.slice(i + sep.length) + '\\end{gathered}';
+  const seps = [['\\quad\\Rightarrow\\quad', '\\Rightarrow\\ '], ['\\ \\Rightarrow\\ ', '\\Rightarrow\\ '], ['\\quad\\Leftrightarrow\\quad', '\\Leftrightarrow\\ '], [',\\qquad', ''], ['\\qquad', '']];
+  for (const [sep, rep] of seps) {
+    const i = tex.indexOf(sep);
+    if (i > 0) return '\\begin{gathered}' + tex.slice(0, i) + (sep.startsWith(',') ? ',' : '') + '\\\\ ' + rep + tex.slice(i + sep.length) + '\\end{gathered}';
+  }
+  return tex;
 }
 function derivHTML(chSlug, d) {
   let h = '<div class="deriv" id="izp-' + chSlug + '-' + d.id + '"><h3>' + d.title + '</h3>' + (d.uvod ? '<p>' + d.uvod + '</p>' : '');
