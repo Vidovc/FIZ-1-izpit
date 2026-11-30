@@ -237,11 +237,19 @@ function clear(c) { const C = colors(); c.ctx.fillStyle = C.bg; c.ctx.fillRect(0
    KOMPONENTA: izpeljava korak za korakom
    ========================================================= */
 // d = {id, title, uvod, steps:[[tex, zakaj]], sklep}
+// na ozkem zaslonu dolgo vrstico »A ⇒ B« prelomi v dve vrstici
+function wrapTex(tex) {
+  if (window.innerWidth >= 640 || tex.includes('\\begin')) return tex;
+  const sep = ['\\quad\\Rightarrow\\quad', '\\quad\\Leftrightarrow\\quad'].find(x => tex.includes(x));
+  if (!sep) return tex;
+  const i = tex.indexOf(sep);
+  return '\\begin{gathered}' + tex.slice(0, i) + '\\\\ ' + (sep.includes('Left') ? '\\Leftrightarrow' : '\\Rightarrow') + '\\ ' + tex.slice(i + sep.length) + '\\end{gathered}';
+}
 function derivHTML(chSlug, d) {
   let h = '<div class="deriv" id="izp-' + chSlug + '-' + d.id + '"><h3>' + d.title + '</h3>' + (d.uvod ? '<p>' + d.uvod + '</p>' : '');
-  h += '<div class="dsteps">' + d.steps.map((s, i) => '<div class="dstep" hidden><div class="n">Korak ' + (i + 1) + '</div><div class="why"><b>Zakaj:</b> ' + s[1] + '</div>\\[' + s[0] + '\\]</div>').join('') + '</div>';
+  h += '<div class="dsteps">' + d.steps.map((s, i) => '<div class="dstep" hidden><div class="n">Korak ' + (i + 1) + '</div><div class="why"><b>Zakaj:</b> ' + s[1] + '</div>\\[' + wrapTex(s[0]) + '\\]</div>').join('') + '</div>';
   h += '<div class="row noprint"><button class="primary" data-next>Naslednji korak →</button><button data-all>Pokaži vse</button><button data-again>Začni znova</button><span class="small muted" data-cnt></span></div>';
-  h += '<details class="full" hidden><summary>Celotna izpeljava</summary><div class="card" style="box-shadow:none">' + d.steps.map(s => '\\[' + s[0] + '\\]').join('') + (d.sklep ? '<p>' + d.sklep + '</p>' : '') + '</div></details>';
+  h += '<details class="full" hidden><summary>Celotna izpeljava</summary><div class="card" style="box-shadow:none">' + d.steps.map(s => '\\[' + wrapTex(s[0]) + '\\]').join('') + (d.sklep ? '<p>' + d.sklep + '</p>' : '') + '</div></details>';
   return h + '</div>';
 }
 function bindDerivs(root) {
@@ -270,7 +278,7 @@ function chapterHTML(meta, c) {
   h += '<h2><span class="num">2</span>Ključne količine</h2><div class="tscroll"><table><thead><tr><th>Količina</th><th>Oznaka</th><th>Enota</th><th>Pomen</th></tr></thead><tbody>' +
     c.kolicine.map(r => '<tr><td>' + r[0] + '</td><td>\\(' + r[1] + '\\)</td><td>\\(' + r[2] + '\\)</td><td>' + r[3] + '</td></tr>').join('') + '</tbody></table></div>';
   h += '<h2><span class="num">3</span>Poglej in poskusi</h2>' + c.viz.map((v, i) => '<div class="viz" data-viz="' + i + '"><h3>' + v.title + '</h3>' + (v.opis ? '<p class="small muted" style="margin-top:0">' + v.opis + '</p>' : '') + '<div class="vhost"></div><div class="poskusi"><b>Poskusi:</b><ul>' + v.poskusi.map(p => '<li>' + p + '</li>').join('') + '</ul></div></div>').join('');
-  h += '<h2><span class="num">4</span>Formule</h2>' + c.formule.map(f => '<div class="fbox">\\[' + f[0] + '\\]<div class="txt">' + f[1] + '</div></div>').join('');
+  h += '<h2><span class="num">4</span>Formule</h2>' + c.formule.map(f => '<div class="fbox">\\[' + wrapTex(f[0]) + '\\]<div class="txt">' + f[1] + '</div></div>').join('');
   h += '<h2><span class="num">5</span>Izpeljave korak za korakom</h2><p class="small muted">Odkrivaj korak za korakom. Preden klikneš, poskusi sam uganiti naslednji korak.</p>' + c.izpeljave.map(d => derivHTML(meta.slug, d)).join('');
   h += '<h2><span class="num">6</span>Pogoste napake</h2><ul class="napake">' + c.napake.map(x => '<li>' + x + '</li>').join('') + '</ul>';
   h += '<h2><span class="num">7</span>Za formular</h2><div class="zaform"><div class="hd">' + meta.n + '. ' + meta.title + '</div>' + c.formular + '</div>';
