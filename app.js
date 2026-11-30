@@ -279,7 +279,7 @@ function chapterHTML(meta, c) {
   let h = '<h1><span class="muted">' + meta.n + '.</span> ' + meta.title + '</h1>';
   h += '<h2><span class="num">1</span>Intuicija</h2><div class="intuicija">' + c.intuicija + '</div>';
   h += '<h2><span class="num">2</span>Ključne količine</h2><div class="tscroll"><table><thead><tr><th>Količina</th><th>Oznaka</th><th>Enota</th><th>Pomen</th></tr></thead><tbody>' +
-    c.kolicine.map(r => '<tr><td>' + r[0] + '</td><td>\\(' + r[1] + '\\)</td><td>\\(' + r[2] + '\\)</td><td>' + r[3] + '</td></tr>').join('') + '</tbody></table></div>';
+    c.kolicine.map(r => '<tr><td>' + r[0] + '</td><td>\\(' + r[1] + '\\)</td><td>' + (r[2] === '–' ? '–' : '\\(' + r[2] + '\\)') + '</td><td>' + r[3] + '</td></tr>').join('') + '</tbody></table></div>';
   h += '<h2><span class="num">3</span>Poglej in poskusi</h2>' + c.viz.map((v, i) => '<div class="viz" data-viz="' + i + '"><h3>' + v.title + '</h3>' + (v.opis ? '<p class="small muted" style="margin-top:0">' + v.opis + '</p>' : '') + '<div class="vhost"></div><div class="poskusi"><b>Poskusi:</b><ul>' + v.poskusi.map(p => '<li>' + p + '</li>').join('') + '</ul></div></div>').join('');
   h += '<h2><span class="num">4</span>Formule</h2>' + c.formule.map(f => '<div class="fbox">\\[' + wrapTex(f[0]) + '\\]<div class="txt">' + f[1] + '</div></div>').join('');
   h += '<h2><span class="num">5</span>Izpeljave korak za korakom</h2><p class="small muted">Odkrivaj korak za korakom. Preden klikneš, poskusi sam uganiti naslednji korak.</p>' + c.izpeljave.map(d => derivHTML(meta.slug, d)).join('');
