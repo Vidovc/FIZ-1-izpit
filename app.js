@@ -243,8 +243,9 @@ function wrapTex(tex) {
   if (window.innerWidth >= 640 || tex.includes('\\begin')) return tex;
   const seps = [['\\quad\\Rightarrow\\quad', '\\Rightarrow\\ '], ['\\ \\Rightarrow\\ ', '\\Rightarrow\\ '], ['\\quad\\Leftrightarrow\\quad', '\\Leftrightarrow\\ '], [',\\qquad', ''], ['\\qquad', '']];
   for (const [sep, rep] of seps) {
-    const i = tex.indexOf(sep);
-    if (i > 0) return '\\begin{gathered}' + tex.slice(0, i) + (sep.startsWith(',') ? ',' : '') + '\\\\ ' + rep + tex.slice(i + sep.length) + '\\end{gathered}';
+    if (tex.indexOf(sep) <= 0) continue;
+    const parts = tex.split(sep);
+    return '\\begin{gathered}' + parts.map((x, i) => (i ? rep : '') + x + (i < parts.length - 1 && sep.startsWith(',') ? ',' : '')).join('\\\\ ') + '\\end{gathered}';
   }
   return tex;
 }
