@@ -119,7 +119,7 @@ registerChapter({
         [R`A=GMm\left[-\frac1{r'}\right]_r^\infty=\frac{GMm}{r}`, 'Integral \\(\\int r^{-2}dr=-r^{-1}\\).'],
         [R`W_p(\infty)-W_p(r)=\frac{GMm}{r}`, 'Opravljeno delo poveča potencialno energijo.'],
         [R`W_p(\infty)=0\quad\Rightarrow\quad W_p(r)=-\frac{GMm}{r}`, 'Ničlo izberemo v neskončnosti, zato je \\(W_p\\) povsod negativna.'],
-        [R`\begin{aligned}W_p(R+h)-W_p(R)&\approx\frac{GMm}{R^2}\,h\\&=mg_0h\qquad(h\ll R)\end{aligned}`, 'Preverba: blizu površja dobimo znano \\(mgh\\).']
+        [R`\begin{aligned}&W_p(R+h)-W_p(R)\\&\approx\frac{GMm}{R^2}\,h=mg_0h\end{aligned}`, 'Preverba: blizu površja (\\(h\\ll R\\)) dobimo znano \\(mgh\\).']
       ] },
     { id: 'met', title: 'Največja višina kamna, vrženega navpično z velikega planeta',
       uvod: 'Kamen vržemo s površja planeta (\\(g_0\\), \\(R\\)) navpično navzgor s hitrostjo \\(v_0\\). Višina je primerljiva z \\(R\\), zato \\(g\\) ni konstanten.',
