@@ -209,7 +209,7 @@ function axes(ctx, box, o) {
   ctx.restore();
   return { X, Y };
 }
-function fmtTick(v, step) { const d = step >= 1 ? 0 : Math.min(3, Math.ceil(-Math.log10(step))); return fmt(v, d); }
+function fmtTick(v, step) { let d = 0; while (d < 4 && Math.abs(Math.round(step * 10 ** d) - step * 10 ** d) > 1e-6) d++; return fmt(v, d); }
 function polyline(ctx, pts, col, w = 2, dash) {
   if (pts.length < 2) return;
   ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = w; ctx.lineJoin = 'round'; if (dash) ctx.setLineDash(dash);
