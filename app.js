@@ -78,6 +78,22 @@ function bindSliders(root, specs, state, onChange) {
   }
 }
 
+// osnova vizualizacije: platno + drsniki (+ dodatni HTML) + izpis; vrne {st, ro, cv}
+function vizBase(host, sp, extra = '', before = '') {
+  const st = Object.fromEntries(sp.map(x => [x.k, x.val]));
+  host.insertAdjacentHTML('beforeend', before + '<div class="cvh"></div>' + slidersHTML(sp) + extra + '<div class="readout"></div>');
+  return { st, ro: $('.readout', host), cv: $('.cvh', host) };
+}
+// stikalo z več možnostmi: opts [[vrednost, napis]]
+function segHTML(k, opts, val) {
+  return '<div class="seg" data-seg="' + k + '">' + opts.map(o => '<button data-sv="' + o[0] + '" class="' + (o[0] === val ? 'on' : '') + '">' + o[1] + '</button>').join('') + '</div>';
+}
+function bindSeg(host, k, st, onChange) {
+  const box = $('[data-seg="' + k + '"]', host);
+  $$('button', box).forEach(b => b.onclick = () => { st[k] = b.dataset.sv; $$('button', box).forEach(x => x.classList.toggle('on', x === b)); onChange && onChange(); });
+}
+const lerp = (a, b, t) => a + (b - a) * t;
+
 /* =========================================================
    KOMPONENTA: platno (canvas) s prilagajanjem širini in DPR
    ========================================================= */
